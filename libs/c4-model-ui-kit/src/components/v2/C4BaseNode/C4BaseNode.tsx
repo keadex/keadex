@@ -128,19 +128,19 @@ export function C4BaseNodeBuilder(
 
   // If this is a subgraph node, then the diagramElementSpec of the "parent" box is the rectangle shape spec.
   // Subgraph parent box size could be defined by the autolayout rendering system.
-  let autoSize
-  let rootDiagramElementSpec
-  if (
+  const isSubgraphNode =
     diagramElementSpec &&
     diagramElementData?.sub_elements &&
     diagramElementData.sub_elements.length > 0
-  ) {
+  let autoSize
+  let rootDiagramElementSpec
+  if (isSubgraphNode) {
     const parentBoxSpec = diagramElementSpec?.shapes?.find(
       (shape) => shape.shape_type === SubgraphObjects.Rectangle,
     )
     rootDiagramElementSpec = diagramElementSpec
     diagramElementSpec = parentBoxSpec
-    autoSize = getAutoSize(rootDiagramElementSpec.alias, autoLayout)
+    autoSize = getAutoSize(rootDiagramElementSpec?.alias, autoLayout)
   }
 
   // I need to calculate the scaled width and height based on the diagramElementSpec size and scale values. This because ReactFlow does not support scaleX and scaleY for nodes, so I need to calculate the scaled width and height and pass them to the node. The scaleX and scaleY are custom properties added as a convenience since they could be helpful for other purposes, but they are not used by ReactFlow.
@@ -242,6 +242,7 @@ export function C4BaseNodeBuilder(
     height: scaledHeight,
     zIndex: diagramElementSpec?.position?.z_index ?? 1,
     parentId: parentNode?.id,
+    expandParent: true,
   }
   newNode = editableNode(newNode, editable)
   newNode = readOnlyNode(newNode, props.renderElementsOptions?.readOnly)
