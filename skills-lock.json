@@ -1,0 +1,124 @@
+{
+  "skills": {
+    "cypress-author": {
+      "commit": "7d54cc8ca59be7f20be869ca1688a3c925c90ae1",
+      "computedHash": "50d82db526dfcf8a0ee5268bde69cc3512be898b809aba8fd7156e386c33e809",
+      "skillPath": "skills/cypress-author/SKILL.md",
+      "source": "cypress-io/ai-toolkit",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "javascript-typescript-jest": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "a087254357b6afe6d719e42c15737c049d68fcf7996916ae2ca4b910bcc3858e",
+      "skillPath": "skills/javascript-typescript-jest/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "link-workspace-packages": {
+      "commit": "db367f36cbbac3a19a00761b1dfdf62e6b2a940a",
+      "computedHash": "40a2d9d7e659a1849bd1375fff6837ed154250240c7afd5908cc6a5dfaa1e5f5",
+      "skillPath": "skills/link-workspace-packages/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "mcp-builder": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "5a699fa929d99d7e6b1ebe10f13bf960d9ad452b70bd0733efd5d1de9524e285",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "nx-generate": {
+      "commit": "db367f36cbbac3a19a00761b1dfdf62e6b2a940a",
+      "computedHash": "7be569456abfdbbefd01fa3aafea7cfe1ed1bbf659ada20b9c122cdfdce22672",
+      "skillPath": "skills/nx-generate/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-plugins": {
+      "commit": "db367f36cbbac3a19a00761b1dfdf62e6b2a940a",
+      "computedHash": "e8a105aac5c56158f829562cd8bd0b0d26ecc3835c6e2d48b3afd2b2a4a9d346",
+      "skillPath": "skills/nx-plugins/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-run-tasks": {
+      "commit": "db367f36cbbac3a19a00761b1dfdf62e6b2a940a",
+      "computedHash": "60b9ce79b342b2b95a56294abe89407884eb18fce0a04c9bb199564201403297",
+      "skillPath": "skills/nx-run-tasks/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "nx-workspace": {
+      "commit": "db367f36cbbac3a19a00761b1dfdf62e6b2a940a",
+      "computedHash": "f3353821bc40fef50e72ae05cce3efcf1f187b52d515239e728a2f29c04175e3",
+      "skillPath": "skills/nx-workspace/SKILL.md",
+      "source": "nrwl/nx-ai-agents-config",
+      "sourceType": "github"
+    },
+    "ponytail": {
+      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "rust-async-patterns": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "286b73077a434af5844dd480e5b98026bea5b31fcfafce3c04405a7392331601",
+      "skillPath": "plugins/systems-programming/skills/rust-async-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "rust-best-practices": {
+      "commit": "02e1fc572a830921a7109d34b566289d05117389",
+      "computedHash": "7e12e68aa50152eb7ba9ea1f88ca5380c846ea0175f8ab6788bb79b7faf12ca0",
+      "skillPath": "skills/rust-best-practices/SKILL.md",
+      "source": "apollographql/skills",
+      "sourceType": "github"
+    },
+    "rust-mcp-server-generator": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "6d340ffc7cbcb60447003d217b15c32c0dfacaacfaec7e0be057bb1aafc17984",
+      "skillPath": "skills/rust-mcp-server-generator/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "tailwind-css-patterns": {
+      "commit": "fe73fb33a09ee6562eeec7415a3f9a3bcf795177",
+      "computedHash": "9f84955f461d236a7ec7adf52934ce8389406f2d28e63b7e25bd2d134d5e50d2",
+      "skillPath": "plugins/developer-kit-typescript/skills/tailwind-css-patterns/SKILL.md",
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "github"
+    },
+    "tauri-v2": {
+      "commit": "35e7f7deae689e12b94f9c242b8f59efe0f66476",
+      "computedHash": "785f2858f21d8d6757c136dded755da9ebb16d292391defcb7171e445c03e77d",
+      "skillPath": ".claude/skills/tauri-v2/SKILL.md",
+      "source": "nodnarbnitram/claude-code-extensions",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
