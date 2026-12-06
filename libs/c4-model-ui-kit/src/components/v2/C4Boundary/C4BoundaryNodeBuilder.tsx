@@ -11,7 +11,7 @@ import {
   C4BaseNodeProps,
 } from '../C4BaseNode/C4BaseNode'
 import { C4Node } from '../C4DiagramCanvas/C4DiagramCanvas'
-import { C4SubgraphNodeRenderingOptions } from '../C4Shapes/C4Subgraph'
+import { C4SubgraphNodeRenderingOptions } from '../C4Subgraph/C4Subgraph'
 
 export const NODE_TYPE = 'c4Boundary'
 

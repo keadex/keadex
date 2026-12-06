@@ -62,7 +62,7 @@ import {
 import { NODE_TYPE as DEPLOYMENT_NODE_TYPE } from '../C4DeploymentNode/C4DeploymentNodeBuilder'
 import { C4Legend, NODE_TYPE as LEGEND_NODE_TYPE } from '../C4Legend/C4Legend'
 import { C4BaseBox } from '../C4Shapes/C4BaseBox'
-import { C4Subgraph } from '../C4Shapes/C4Subgraph'
+import { C4Subgraph } from '../C4Subgraph/C4Subgraph'
 
 const PAN_STEP = 50 // pixels, tune to taste
 
