@@ -39,7 +39,7 @@ import {
   C4DiagramCanvasCommands,
   C4Node,
 } from '../C4DiagramCanvas/C4DiagramCanvas'
-import { SubgraphObjects } from '../C4Shapes/C4Subgraph'
+import { SubgraphObjects } from '../C4Subgraph/C4Subgraph'
 import { createBaseContextMenuItems } from './context-menu'
 
 export type DiagramElementData = Pick<Boundary, 'base_data'> &

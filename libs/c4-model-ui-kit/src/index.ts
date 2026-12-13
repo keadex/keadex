@@ -121,10 +121,12 @@ export {
 export {
   calculateScale,
   canvasRefToInstance,
+  childrenOfParent,
   editableNode,
   getAbsolutePosition,
   readOnlyEdge,
   readOnlyNode,
+  rootNodes,
   toRelativePosition,
 } from './helper/react-flow-helper'
 export { getSupportedBorderStyle } from './helper/style-helper'

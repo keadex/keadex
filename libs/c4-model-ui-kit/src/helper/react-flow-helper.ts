@@ -409,3 +409,15 @@ export function syncDescendantsExpandParent(nodes: C4Node[]): C4Node[] {
   // Keep node identities stable when nothing changed, to avoid extra re-renders.
   return changed ? updated : nodes
 }
+
+export function childrenOfParent(nodes: C4Node[], parentId: string): C4Node[] {
+  return nodes.filter((n) => n.parentId === parentId)
+}
+
+export function rootNodes(nodes: C4Node[]): C4Node[] {
+  const byId = new Map(nodes.map((n) => [n.id, n]))
+  return nodes.filter((n) => {
+    if (!n.parentId) return true
+    return !byId.has(n.parentId)
+  })
+}

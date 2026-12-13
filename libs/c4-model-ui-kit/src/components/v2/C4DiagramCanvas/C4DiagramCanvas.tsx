@@ -41,6 +41,7 @@ import {
   readOnlyEdge,
   readOnlyNode,
   resizeParentsToFitChildren,
+  rootNodes,
   scaleChildrenOfResizedParents,
   syncDescendantsExpandParent,
 } from '../../../helper/react-flow-helper'
@@ -135,6 +136,7 @@ export type C4DiagramCanvasCommands = {
   setPan: (pan: { x: number; y: number }) => void
   getPan: () => { x: number; y: number }
   setNodes: (nodes: C4Node[]) => void
+  getNodes: () => C4Node[]
   setEdges: (edges: C4Edge[]) => void
   getUpdatedDiagramSpec: () => Array<DiagramElementSpec>
   panBy: (dx: number, dy: number) => void
@@ -250,9 +252,14 @@ export const C4DiagramCanvas = forwardRef(
       return { x: config.current.viewport.x, y: config.current.viewport.y }
     }
 
+    function getNodes() {
+      return nodes
+    }
+
     function getUpdatedDiagramSpec(): Array<DiagramElementSpec> {
       const newDiagramElementsSpecs = Array<DiagramElementSpec>()
-      nodes.forEach((node) => {
+      // Export only root nodes; subgraph nodes embed their children in inner_specs.
+      rootNodes(nodes).forEach((node) => {
         // Diagram element specs should be generated only it the diagram element
         // has been customized (custom position, size, etc.), otherwise the rendering
         // system will use the generated auto layout
@@ -409,6 +416,7 @@ export const C4DiagramCanvas = forwardRef(
       setZoom,
       setPan,
       setNodes,
+      getNodes,
       setEdges,
       getDiagramListener,
       getAutoLayoutEnabled,
