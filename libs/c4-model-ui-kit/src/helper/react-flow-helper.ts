@@ -102,7 +102,7 @@ export function toRelativePosition(
   }
 }
 
-export function getAbsolutePosition(
+export function getAbsoluteNodePosition(
   node: C4Node | undefined,
   nodesById: Map<string, C4Node> | undefined,
 ): { x: number; y: number } | undefined {
@@ -120,6 +120,31 @@ export function getAbsolutePosition(
     parentId = parent.parentId
   }
   return { x, y }
+}
+
+/**
+ * React Flow stores the position of a child node relative to its parent, while
+ * diagram element specs store absolute canvas coordinates. Use the absolute
+ * position computed by React Flow for the internal node. Fall back to the
+ * position helpers for nodes that are not part of a live canvas (e.g. SSR).
+ */
+export function getAbsoluteNodePositionFromCanvas(
+  node: C4Node | undefined,
+  c4DiagramCanvasRef: ForwardedRef<C4DiagramCanvasCommands> | undefined,
+): { x: number; y: number } {
+  if (!node) return { x: 0, y: 0 }
+  const rfInstance = canvasRefToInstance(c4DiagramCanvasRef)
+  const internalPosition =
+    rfInstance?.getInternalNodeById(node.id)?.internals.positionAbsolute
+  if (internalPosition) return internalPosition
+
+  const nodes = rfInstance?.getNodes?.()
+  return (
+    getAbsoluteNodePosition(
+      node,
+      nodes ? new Map(nodes.map((n) => [n.id, n])) : undefined,
+    ) ?? node.position
+  )
 }
 
 /** Bounding box of the children, or undefined if any child is not measured yet. */

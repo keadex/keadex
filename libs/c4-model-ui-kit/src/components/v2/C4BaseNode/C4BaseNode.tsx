@@ -20,7 +20,8 @@ import { getAutoSize } from '../../../helper/diagram-helper'
 import {
   canvasRefToInstance,
   editableNode,
-  getAbsolutePosition,
+  getAbsoluteNodePosition,
+  getAbsoluteNodePositionFromCanvas,
   readOnlyNode,
   toRelativePosition,
 } from '../../../helper/react-flow-helper'
@@ -96,6 +97,7 @@ export type C4BaseNodeCoreData = {
 
 export type C4BaseNodeData = C4BaseNodeProps & C4BaseNodeCoreData
 
+
 export function C4BaseNodePropsSSRBuilder<
   T extends Record<string, unknown> & C4BaseNodeData,
   K extends string,
@@ -128,10 +130,11 @@ export function C4BaseNodeBuilder(
 
   // If this is a subgraph node, then the diagramElementSpec of the "parent" box is the rectangle shape spec.
   // Subgraph parent box size could be defined by the autolayout rendering system.
-  const isSubgraphNode =
-    diagramElementSpec &&
-    diagramElementData?.sub_elements &&
-    diagramElementData.sub_elements.length > 0
+  // Subgraphs are identified only by the diagram element data: their
+  // "sub_elements" property is always defined, even when the subgraph has no
+  // children. Saved specs must not be used for this check because when the auto
+  // layout is enabled no specs may be available.
+  const isSubgraphNode = diagramElementData?.sub_elements !== undefined
   let autoSize
   let rootDiagramElementSpec
   if (isSubgraphNode) {
@@ -144,23 +147,26 @@ export function C4BaseNodeBuilder(
   }
 
   // I need to calculate the scaled width and height based on the diagramElementSpec size and scale values. This because ReactFlow does not support scaleX and scaleY for nodes, so I need to calculate the scaled width and height and pass them to the node. The scaleX and scaleY are custom properties added as a convenience since they could be helpful for other purposes, but they are not used by ReactFlow.
+  // For subgraphs, the size computed by the auto layout (when available) takes
+  // precedence over the saved one, even if no saved spec exists yet.
+  const savedSize = diagramElementSpec?.size
   let scaledWidth, scaledHeight
-  if (diagramElementSpec?.size?.width) {
-    scaledWidth =
-      autoSize?.width ??
-      diagramElementSpec.size.width * (diagramElementSpec.size.scale_x ?? 1)
+  if (autoSize?.width) {
+    scaledWidth = autoSize.width
+  } else if (savedSize?.width) {
+    scaledWidth = savedSize.width * (savedSize.scale_x ?? 1)
   }
-  if (diagramElementSpec?.size?.height) {
-    scaledHeight =
-      autoSize?.height ??
-      diagramElementSpec.size.height * (diagramElementSpec.size.scale_y ?? 1)
+  if (autoSize?.height) {
+    scaledHeight = autoSize.height
+  } else if (savedSize?.height) {
+    scaledHeight = savedSize.height * (savedSize.scale_y ?? 1)
   }
 
   const editable =
     (props.resizable === undefined || props.resizable === true) &&
     !props.renderElementsOptions?.readOnly
 
-  const parentNodeAbsolutePosition = getAbsolutePosition(
+  const parentNodeAbsolutePosition = getAbsoluteNodePosition(
     parentNode,
     tempNodesMap,
   )
@@ -185,10 +191,17 @@ export function C4BaseNodeBuilder(
       ): DiagramElementSpec | undefined {
         const oldDiagramElementSpec = this.diagramElementSpec
         if (oldDiagramElementSpec) {
+          // React Flow stores the position of a child relative to its parent,
+          // while diagram element specs (like the v1 rendering system) store
+          // absolute canvas coordinates. Convert back to absolute on save.
+          const absolutePosition = getAbsoluteNodePositionFromCanvas(
+            node,
+            this.c4DiagramCanvasRef,
+          )
           const newDiagramElementSpec = cloneDeep(oldDiagramElementSpec)
           newDiagramElementSpec.position = {
-            left: node.position.x ?? oldDiagramElementSpec.position?.left,
-            top: node.position.y ?? oldDiagramElementSpec.position?.top,
+            left: absolutePosition.x ?? oldDiagramElementSpec.position?.left,
+            top: absolutePosition.y ?? oldDiagramElementSpec.position?.top,
             z_index: node.zIndex ?? oldDiagramElementSpec.position?.z_index,
             angle: this.angle ?? oldDiagramElementSpec.position?.angle,
           }
